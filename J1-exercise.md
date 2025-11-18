@@ -1,66 +1,121 @@
-# Step 0
+# Exercices J1 - Linux Essentials
 
-Get a terminal
+## Step 0 : Préparation
 
+Ouvrez un terminal sur votre machine.
 
-# Step 1 : Morning
+---
 
-## A) Create that tree map
+# Step 1 : Matinée - Navigation et création de fichiers
 
-* `/home/<user>/CESI/2024-cmd-linux/exercices/J1/instructions` (as a file)
-* `/home/<user>/CESI/2024-cmd-linux/exercices/J1/my-list-of-cmd` (as a file)
-* `/home/<user>/CESI/2024-cmd-linux/exercices/J2`
-* `/home/<user>/CESI/2024-cmd-linux/exercices/J3`
-* `/home/<user>/CESI/2024-cmd-linux/note-pad`
-* `/home/<user>/CESI/2024-cmd-linux/note-pad/cmd-utils` (as a file)
-* `/home/<user>/CESI/2024-cmd-linux/note-pad/personal-notes.txt` (as a file)
+## A) Créer l'arborescence suivante
 
-Then list each folders (with 2 differents cmd)
+Créez les fichiers et dossiers suivants :
 
-TIPS :
-* `man ls`
-* `man tree`
+* `/home/<user>/CESI/2025-cmd-linux/exercices/J1/instructions` **(fichier)**
+* `/home/<user>/CESI/2025-cmd-linux/exercices/J1/my-list-of-cmd` **(fichier)**
+* `/home/<user>/CESI/2025-cmd-linux/exercices/J2` **(dossier)**
+* `/home/<user>/CESI/2025-cmd-linux/exercices/J3` **(dossier)**
+* `/home/<user>/CESI/2025-cmd-linux/note-pad` **(dossier)**
+* `/home/<user>/CESI/2025-cmd-linux/note-pad/cmd-utils` **(fichier)**
+* `/home/<user>/CESI/2025-cmd-linux/note-pad/personal-notes.txt` **(fichier)**
 
+**Ensuite**, listez le contenu de chaque dossier avec **2 commandes différentes**.
 
-## B) List on 'my-list-of-cmd' every cmd you use to complete first task
-
-You can use an edtor to write on a file. (eg : nano)
-
-TIPS :
-* you can use 'up arrow' to find last cmd used
-* you can a cmd that list history of cmd
+### Astuces
+* `man ls` - Manuel de la commande ls
+* `man tree` - Manuel de la commande tree (à installer si nécessaire)
 
 
-## C) Copy "Step 1" content to instructions file
+## B) Lister les commandes utilisées
 
-Then display this file.
+Listez dans le fichier `my-list-of-cmd` toutes les commandes que vous avez utilisées pour compléter la tâche A.
 
-## §) Bonus
+Vous pouvez utiliser un éditeur de texte pour écrire dans un fichier (ex : `nano`).
 
-* If you completed task 1, 2 and 3 you can help others.
-* How can you transform 'my-list-of-cmd' to just use one cmd to complete task 1 ? (tips : 's....t')
+### Astuces
+* Utilisez la **flèche haut** pour retrouver les dernières commandes utilisées
+* Il existe une commande qui liste l'historique de toutes vos commandes
 
-## D) Create of multiples folders
 
-Create folders : `car`, `bike`, `train` and add a `speed` and `desc` files on every folders
+## C) Copier le contenu dans le fichier instructions
 
-## E) Be careful with 'rm' cmd
+Copiez le contenu de "Step 1" dans le fichier `instructions`.
 
-* Delete 'speed' file on 'bike'
-* Delete folder 'car'
-* Then list content on `/home/<user>/CESI/2024-cmd-linux/exercices/J1/`
+Ensuite, affichez le contenu de ce fichier dans le terminal.
 
-# Step 2 : Afternoon
 
-## A) Change rigths
+## D) Créer plusieurs dossiers avec des fichiers
 
-* Practice `chmod`
+Créez les dossiers : `car`, `bike`, `train`
 
-## B) Basic scripts
+Dans chaque dossier, ajoutez deux fichiers : `speed` et `desc`
 
-* Creation of sh scripts that redo every command of first test
-* [Advenced dcumentation](https://discord.com/channels/1281267241178103838/1294212268325605387/1294264609946996797)
 
-## C) Then group projet
+## E) Attention avec la commande `rm` !
 
-* "Create the best script to get bonus point"
+* Supprimez le fichier `speed` dans le dossier `bike`
+* Supprimez le dossier `car` (et tout son contenu)
+* Ensuite, listez le contenu de `/home/<user>/CESI/2025-cmd-linux/exercices/J1/`
+
+---
+
+## §) Bonus (pour les plus rapides)
+
+* Si vous avez terminé les tâches 1, 2 et 3, vous pouvez aider les autres
+* Comment transformer `my-list-of-cmd` pour utiliser une seule commande et compléter la tâche 1 ? (indice : commande qui commence par "s")
+
+---
+
+# Step 2 : Après-midi - Droits et scripts
+
+## A) Modifier les droits
+
+**Exercice** : Pratiquez la commande `chmod`
+
+1. Créez un fichier `test.txt`
+2. Regardez ses permissions avec `ls -l test.txt`
+3. Changez ses permissions avec `chmod 644 test.txt`
+4. Vérifiez le changement avec `ls -l test.txt`
+5. Essayez d'autres combinaisons (755, 777, 600, etc.)
+
+### Objectif
+Comprendre comment fonctionnent les permissions en notation octale.
+
+
+## B) Scripts basiques
+
+**Exercice** : Créez un script shell qui refait automatiquement toutes les commandes du Step 1.
+
+1. Créez un fichier `setup.sh`
+2. Ajoutez le shebang : `#!/bin/bash`
+3. Ajoutez toutes vos commandes du Step 1
+4. Rendez le script exécutable avec `chmod +x setup.sh`
+5. Exécutez-le avec `./setup.sh`
+
+### Ressources
+* [Documentation avancée sur les scripts shell](https://doc.ubuntu-fr.org/tutoriel/script_shell)
+
+
+## C) Projet en binôme (adapté pour 6 étudiants)
+
+**Organisation** : Formez 3 binômes
+
+**Objectif** : Créer le meilleur script pour gagner des points bonus
+
+### Suggestions de projets
+1. Un script qui crée une structure de projet complète
+2. Un script de sauvegarde automatique
+3. Un script qui affiche des informations système
+4. Un mini-jeu en ligne de commande
+5. Votre propre idée créative !
+
+### Critères d'évaluation
+* Fonctionnalité
+* Créativité
+* Gestion des erreurs
+* Clarté du code
+
+**Temps suggéré** : 1h30 - 2h
+
+**Présentation** : Chaque binôme présente son script (5 min max)

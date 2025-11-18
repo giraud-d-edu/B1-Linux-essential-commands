@@ -1,161 +1,229 @@
 # J1
 
-Le vendredi 11 octobre du 8h30 à 16h30
-
-
-
-## Sujets a aborder (fiche pédagogique)
+## Sujets à aborder (fiche pédagogique)
 
 - Historique / position sur le marché
-- Concepts de base : file/user/data/processus/droits
-
-
+- Concepts de base : fichiers/utilisateurs/données/processus/droits
 
 ## Partie 1 : Intro + setup terminal
 
-Pour aller plus loin ⇒ https://iamjmm.ovh/NSI/os/site/index.html
+> Sur quelles machines peut-on retrouver des OS Linux ?
+>
+> - Premier OS du monde (serveurs)
 
-> Sur quelles machines peut on retrouver des OS Linux ?
-> 
-> - Premier OS du monde (serveur)
+> Est-ce que vous connaissez des distributions ?
+>
+> - Ubuntu, Debian, Fedora, Arch, etc.
 
-> Est ce que vous connaissez des distributions ?
-> 
+> Est-ce que les machines Linux ont un serveur X (GUI) ?
+>
+> - Pas toujours ! Souvent en ligne de commande uniquement sur les serveurs
 
-> Est ce que les machines Linux on un serveur X (GUI) ?
-> 
-
-> Vous qu’est ce que vous pouvez faire pour avoir accès à un terminal ?
-> 
-- [ ]  **TODO** S’inscrire et se connecter au service de terminal en ligne
+> Vous, qu'est-ce que vous pouvez faire pour avoir accès à un terminal ?
+>
+- [ ]  **EXERCICE** : Tapez `echo Bonjour` dans votre terminal
 
 
 
 ## Partie 2 : Navigation
 
-*Pour les personnes qui savent et maitrise défi m’apprendre quelque chose sur les commandes étudiés (man, historique)*
+*Pour les personnes qui savent et maîtrisent : défi de m'apprendre quelque chose sur les commandes étudiées (man, historique)*
 
 ---
 
-> C’est quoi l’arborescence des fichiers ?
-> 
-- [ ]  `pwd`
-- [ ]  `ls`
-- [ ]  `cd <dossier> && cd ..`
-- [ ]  `cd <dossier1>/<dossier2> && cd ../..`
-- [ ]  `cd / && cd ~`
+> C'est quoi l'arborescence des fichiers ?
+>
+> - Structure hiérarchique en arbre
+> - Tout part de la racine `/`
+
+### Commandes de base
+
+- [ ]  `pwd` - Afficher le répertoire courant (Print Working Directory)
+- [ ]  `ls` - Lister les fichiers
+- [ ]  `cd <dossier>` - Changer de répertoire
+- [ ]  `cd ..` - Remonter d'un niveau
+- [ ]  `cd <dossier1>/<dossier2>` - Naviguer dans plusieurs niveaux
+- [ ]  `cd ../..` - Remonter de deux niveaux
+- [ ]  `cd /` - Aller à la racine
+- [ ]  `cd ~` - Aller dans son répertoire personnel
 
 ---
 
-<aside>
-💡Tout est fichier (ou processus)
+### Principe fondamental
 
-- “Les dossiers”
-- Les fichiers
-- La swap
-- La config
-- les passwords
-- …
-</aside>
+> **Tout est fichier (ou processus) sous Linux**
+>
+> - Les dossiers
+> - Les fichiers
+> - La swap
+> - La configuration
+> - Les mots de passe
+> - Les périphériques
+> - …
 
-- [ ]  `man ls && ls -la`
-- [ ]  `sudo apt install tree`
-- [ ]  `man tree && tree —help && tree -L 1 /`
+### Découvrir les options
+
+- [ ]  `man ls` - Lire le manuel de ls
+- [ ]  `ls -la` - Lister tous les fichiers avec détails
+- [ ]  `sudo apt install tree` - Installer l'utilitaire tree
+- [ ]  `man tree` - Lire le manuel de tree
+- [ ]  `tree --help` - Aide rapide
+- [ ]  `tree -L 1 /` - Afficher l'arborescence de la racine (niveau 1)
 
 
 
 ## Partie 3 : Création/Suppression
 
-*Pour les personnes qui savent et maitrise défi m’apprendre quelque chose sur les commandes étudiés + partie bonus*
+*Pour les personnes qui savent et maîtrisent : défi de m'apprendre quelque chose sur les commandes étudiées + partie bonus*
 
 ---
 
-- [ ]  `mkdir <dossier> && man mkdir`
-- [ ]  `touch myFile && man touch`
+### Créer des fichiers et dossiers
 
-<aside>
-🚨 rm -rf /
-</aside>
+- [ ]  `mkdir <dossier>` - Créer un répertoire
+- [ ]  `mkdir -p dossier1/dossier2/dossier3` - Créer une hiérarchie complète
+- [ ]  `touch myFile` - Créer un fichier vide
+- [ ]  `man mkdir` et `man touch` - Lire les manuels
 
+### Supprimer des fichiers et dossiers
 
-- [ ]  `rm <file> && rm -r <folder>`
+> **⚠️ DANGER : `rm -rf /`**
+>
+> Cette commande supprime TOUT le système !
+> - Jamais de `rm -rf` sur `/` ou `/*`
+> - Toujours vérifier ce qu'on supprime avec `ls` avant
+
+- [ ]  `rm <fichier>` - Supprimer un fichier
+- [ ]  `rm -r <dossier>` - Supprimer un dossier récursivement
+- [ ]  `rm -i <fichier>` - Demander confirmation avant suppression (recommandé)
 
 
 
 ## Partie 4 : Les droits
 
-*Pour les personnes qui savent et maitrise défi m’apprendre quelque chose sur les commandes étudiés + partie bonus*
+*Pour les personnes qui savent et maîtrisent : défi de m'apprendre quelque chose sur les commandes étudiées + partie bonus*
 
 ---
 
-<aside>
-🚨 ls -la ⇒ 10 caractères
+### Comprendre les droits avec `ls -la`
 
-- directory, regular, symbolic links
-- 3 : r, w, execute 421
-- user, group, others (public)
-</aside>
+> **Les 10 caractères des permissions**
+>
+> Exemple : `-rwxr-xr--`
+>
+> 1. **Type de fichier** (1 caractère)
+>    - `-` : fichier régulier
+>    - `d` : répertoire (directory)
+>    - `l` : lien symbolique (symbolic link)
+>
+> 2. **Permissions** (9 caractères, groupés par 3)
+>    - 3 premiers : droits du **propriétaire** (user)
+>    - 3 suivants : droits du **groupe** (group)
+>    - 3 derniers : droits des **autres** (others/public)
+>
+> 3. **Valeurs des permissions**
+>    - `r` (read) = 4 : lecture
+>    - `w` (write) = 2 : écriture
+>    - `x` (execute) = 1 : exécution
+>
+> **Exemple** : `chmod 755 fichier`
+> - 7 (4+2+1) = rwx pour le propriétaire
+> - 5 (4+1) = r-x pour le groupe
+> - 5 (4+1) = r-x pour les autres
+
+### Ressources complémentaires
+
+- [Simulateur de permissions Linux](http://iamjmm.ovh/NSI/permissions/site/index.html)
 
 
-http://iamjmm.ovh/NSI/permissions/site/index.html
 
-
-
-## Partie Bonus :
+## Partie Bonus
 
 ---
 
-- [ ]  `history`
-- [ ]  `man ln`
-- [ ]  Trouver de la matière pour les plus avancé
+### Pour aller plus loin
+
+- [ ]  `history` - Afficher l'historique des commandes
+- [ ]  `man ln` - Découvrir les liens symboliques et hard links
+- [ ]  `alias` - Créer des raccourcis de commandes
+- [ ]  `grep` - Rechercher du texte dans des fichiers
+- [ ]  `find` - Rechercher des fichiers
+
+### Défis pour les plus avancés
+
+1. Créer un alias pour `ls -la` appelé `ll`
+2. Utiliser `history | grep cd` pour voir toutes les fois où vous avez utilisé `cd`
+3. Créer un lien symbolique avec `ln -s`
 
 
 
-## Partie Ultra Bonus : Architecture avancé
+## Partie Ultra Bonus : Architecture avancée
 
 ---
 
-- [ ]  `tree -L 1 /`
-- [ ]  `ls -la /`
-- /bin
-Ce n’est pas la corbeille. Les binaires (aussi a d'autres endroits)
-- /boot
-Pour démarrer votre partition
-- /dev
-Pour les devices (gen au boot, il y auras ta clé usb)
-- /etc
-Historiquement voulait dire “et cetera”.
-Aujourd’hui “Evrything to configure” (nom du système, les users, les pwd, les points de montage des partitions
-- /home
-Les fichiers utilisateurs. Un dossier par user
-- /lib
-Pour les lib (il y en a dans d’autres dossiers).
-- /media
-La où sont monté les devices externes. Dossier plus récent
-- /mnt
-Lui historique. Pour monter les devices
-- /opt
-Pour les softw que vous compiler (/opt/bin & /opt/lib)
-- /proc
-information à propos du CPU, du kernel, …
-- /root
-Le home du user root
-- /run
-Nouveau, Le système l’utilise pour stocker des datas
-- /sbin
-Les binaires pour les super users
-- /usr
-Historiquement le dossier du user.
-Un peu le bizare des binaires qui sont plutôt installé par le user dans /usr/bin
-Mais aujourd’hui beaucoup de distro mettent tout dans /user/bin avec un lien symbolique de /bin vers ce dossier
-- /srv
-Pour les serveurs /src/http /srv/www ou /srv/ftp
-- /sys
-Dossier virtuel, contient aussi des informations sur les devices
-- /tmp
-Pour les donnés temporaire. On peut l’utiliser
-- /var
-Historiquement pour les variables qui changait souvent.
-Aujourd’hui pour du log /var/log
+### Explorer la racine du système
 
-Et certaines distributions font à leurs sauce : ex Ubuntu (20 ou 22) avec snap
+- [ ]  `tree -L 1 /` - Afficher l'arborescence de la racine
+- [ ]  `ls -la /` - Lister le contenu de la racine
+
+### Les répertoires principaux de Linux
+
+- **`/bin`** - Binaires essentiels (ce n'est PAS la corbeille !)
+  - Commandes de base du système
+
+- **`/boot`** - Fichiers de démarrage
+  - Nécessaires pour démarrer votre partition/système
+
+- **`/dev`** - Devices (périphériques)
+  - Générés au boot, c'est là que vous trouverez votre clé USB
+
+- **`/etc`** - Configuration système
+  - Historiquement "et cetera", aujourd'hui "Everything To Configure"
+  - Nom du système, utilisateurs, mots de passe, points de montage des partitions
+
+- **`/home`** - Répertoires personnels des utilisateurs
+  - Un dossier par utilisateur
+
+- **`/lib`** - Bibliothèques partagées
+  - Librairies système (il y en a aussi dans d'autres dossiers)
+
+- **`/media`** - Points de montage des médias externes
+  - Dossier moderne pour les périphériques amovibles
+
+- **`/mnt`** - Points de montage temporaires
+  - Dossier historique pour monter les périphériques
+
+- **`/opt`** - Logiciels optionnels
+  - Pour les logiciels que vous compilez (`/opt/bin` & `/opt/lib`)
+
+- **`/proc`** - Informations système virtuelles
+  - Informations sur le CPU, le kernel, les processus, etc.
+
+- **`/root`** - Répertoire personnel de root
+  - Le "home" de l'utilisateur root
+
+- **`/run`** - Données volatiles d'exécution
+  - Dossier récent, le système l'utilise pour stocker des données temporaires
+
+- **`/sbin`** - Binaires système
+  - Commandes pour les super-utilisateurs (administrateurs)
+
+- **`/usr`** - Ressources utilisateur
+  - Historiquement le dossier des utilisateurs
+  - Aujourd'hui, beaucoup de distributions mettent tout dans `/usr/bin` avec un lien symbolique depuis `/bin`
+
+- **`/srv`** - Données des services
+  - Pour les serveurs : `/srv/http`, `/srv/www` ou `/srv/ftp`
+
+- **`/sys`** - Système de fichiers virtuel
+  - Informations sur les périphériques et le noyau
+
+- **`/tmp`** - Fichiers temporaires
+  - Pour les données temporaires. On peut l'utiliser librement
+
+- **`/var`** - Données variables
+  - Historiquement pour les variables qui changeaient souvent
+  - Aujourd'hui principalement pour les logs (`/var/log`)
+
+> **Note** : Certaines distributions font à leur sauce.
+> Exemple : Ubuntu (20 ou 22) avec `/snap` pour les applications Snap

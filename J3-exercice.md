@@ -11,18 +11,43 @@
 
 ## 2. Gestion des Droits
 
-### Exercice 2.1 : Utilisateurs et Groupes
-1. Créez un groupe (choisissez un nom pour votre binome)
-2. Ajoutez-vous au groupe
-3. Créez un dossier "projet_shared"
+### Exercice 2.1 : Utilisateurs et Groupes (en binôme)
+
+**Organisation** : Travaillez en binôme sur le serveur
+
+1. Créez un groupe (choisissez un nom pour votre binôme)
+   ```bash
+   sudo addgroup nom_binome
+   ```
+
+2. Ajoutez-vous mutuellement au groupe
+   ```bash
+   sudo usermod -a -G nom_binome votre_partenaire
+   ```
+
+3. Créez un dossier partagé `projet_shared`
+   ```bash
+   mkdir ~/projet_shared
+   ```
+
 4. Donnez les droits au groupe sur ce dossier
+   ```bash
+   chgrp nom_binome ~/projet_shared
+   chmod 770 ~/projet_shared
+   ```
+
+5. Vérifiez que votre partenaire peut écrire dans ce dossier
 
 ### Exercice 2.2 : Permissions
-1. Créez trois fichiers : secret.txt, groupe.txt, public.txt
+
+1. Créez trois fichiers : `secret.txt`, `groupe.txt`, `public.txt`
+
 2. Configurez les droits pour que :
-    - secret.txt soit lisible uniquement par vous
-    - groupe.txt soit modifiable par le groupe
-    - public.txt soit lisible par tous mais modifiable que par vous
+   - `secret.txt` soit lisible uniquement par vous (permissions : 600)
+   - `groupe.txt` soit modifiable par le groupe (permissions : 660)
+   - `public.txt` soit lisible par tous mais modifiable que par vous (permissions : 644)
+
+3. Vérifiez avec `ls -l` que les permissions sont correctes
 
 ## 3. Redirections
 
@@ -58,63 +83,147 @@ Utilisez le fichier de log fourni dans `ressources/ssh-log`
 
 ## 5. Scripting
 
-### Projet A : Jeu du Nombre
-Créez un script qui :
+### Projet A : Jeu du Nombre Mystérieux
+
+**Objectif** : Créez un script de jeu de devinette
+
+**Fonctionnalités** :
 1. Génère un nombre aléatoire entre 1 et 100
 2. Demande à l'utilisateur de deviner
 3. Indique si c'est plus grand ou plus petit
-4. Compte le nombre d'essais (optionnel)
-5. Affiche un message de victoire (optionnel)
+4. Compte le nombre d'essais
+5. Affiche un message de victoire avec le score
 
+**Structure de base** :
 ```bash
 #!/bin/bash
 
-# Structure de base
+# Générer un nombre aléatoire
 nombre=$((RANDOM % 100 + 1))
 essais=0
+trouve=false
 
-while true; do
-    # À compléter
+echo "=== Jeu du Nombre Mystérieux ==="
+echo "Devinez le nombre entre 1 et 100"
+
+while [ "$trouve" = false ]; do
+    read -p "Votre proposition : " reponse
+    essais=$((essais + 1))
+
+    if [ $reponse -eq $nombre ]; then
+        trouve=true
+        echo "Bravo ! Trouvé en $essais essais !"
+    elif [ $reponse -lt $nombre ]; then
+        echo "C'est plus grand !"
+    else
+        echo "C'est plus petit !"
+    fi
 done
 ```
 
 ### Projet B : Surveillance de Répertoire
-Créez un script qui :
-1. Surveille un répertoire donné
+
+**Objectif** : Créez un script de monitoring de fichiers
+
+**Fonctionnalités** :
+1. Surveille un répertoire donné (passé en argument)
 2. Détecte les nouveaux fichiers
 3. Log les changements dans un fichier
-4. Peut être arrêté proprement (CTRL+C) (optionnel)
-5. Affiche des statistiques à la fin (optionnel) 
+4. Peut être arrêté proprement avec CTRL+C
+5. Affiche des statistiques à la fin
 
+**Structure de base** :
 ```bash
 #!/bin/bash
 
-# Structure de base
-repertoire="$1"
-log_file="surveillance.log"
-
-if [ ! -d "$repertoire" ]; then
-    echo "Le répertoire n'existe pas"
+# Vérifier les arguments
+if [ $# -eq 0 ]; then
+    echo "Usage: $0 <répertoire>"
     exit 1
 fi
 
-# Fonction de nettoyage
+repertoire="$1"
+log_file="surveillance.log"
+compteur=0
+
+# Vérifier que le répertoire existe
+if [ ! -d "$repertoire" ]; then
+    echo "Erreur: Le répertoire '$repertoire' n'existe pas"
+    exit 1
+fi
+
+# Fonction de nettoyage appelée lors de CTRL+C
 cleanup() {
-    # À compléter
+    echo ""
+    echo "=== Statistiques ==="
+    echo "Changements détectés : $compteur"
+    echo "Log sauvegardé dans : $log_file"
+    exit 0
 }
 
+# Intercepter CTRL+C
 trap cleanup SIGINT
 
+echo "Surveillance de $repertoire (CTRL+C pour arrêter)"
+
+# État initial
+ls "$repertoire" > /tmp/etat_precedent.txt
+
 while true; do
-    # À compléter
     sleep 5
+    ls "$repertoire" > /tmp/etat_actuel.txt
+
+    # Détecter les changements
+    if ! diff /tmp/etat_precedent.txt /tmp/etat_actuel.txt > /dev/null; then
+        timestamp=$(date "+%Y-%m-%d %H:%M:%S")
+        echo "[$timestamp] Changement détecté" | tee -a "$log_file"
+        compteur=$((compteur + 1))
+        mv /tmp/etat_actuel.txt /tmp/etat_precedent.txt
+    fi
 done
 ```
 
-### Projet C : Votre projet
+### Projet C : Créez votre propre projet !
 
-Si vous avez déjà finis les deux premiers projets
+**Si vous avez terminé les deux premiers projets**, créez votre propre script créatif.
 
-## 6. Casse le serveur
+**Quelques idées** :
+- Un gestionnaire de tâches en CLI
+- Un analyseur de fichiers système
+- Un générateur de rapports automatique
+- Un mini-shell interactif
+- Un jeu d'aventure textuel
+- Votre idée originale !
 
-A 16h on essayera ensemble de casser le serveur (en mode burning man). Mais pas avant !
+## 6. Défi final : Stress Test du Serveur
+
+**Horaire** : À 16h uniquement !
+
+**Objectif** : Tester collectivement la résilience du serveur
+
+### Règles importantes
+⚠️ **NE PAS COMMENCER AVANT 16H**
+⚠️ **NE PAS toucher aux données des autres utilisateurs**
+⚠️ **C'est un exercice contrôlé, pas une vraie attaque**
+
+### Idées de tests de charge (à 16h)
+- Créer des processus qui consomment beaucoup de CPU
+- Remplir l'espace disque (dans votre home uniquement !)
+- Créer des milliers de fichiers
+- Lancer des boucles infinies
+- Utiliser `fork bomb` de manière contrôlée
+
+### Après l'exercice
+On analysera ensemble :
+- Quelles protections du système ont fonctionné ?
+- Qu'est-ce qui a causé le plus de problèmes ?
+- Comment un administrateur système peut-il se protéger ?
+
+**C'est un exercice pédagogique** pour comprendre :
+- Les limites du système
+- L'importance de la sécurité
+- Le rôle d'un administrateur système
+
+---
+
+**Bonne chance et amusez-vous bien !** 🚀

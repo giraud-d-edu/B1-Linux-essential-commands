@@ -76,31 +76,83 @@ Les pipes peuvent être enchaînés.
 
 > Que fait la commande suivante : `history | grep cd | wc -w` ?
 
-### Bonus : Les autres sorties
+### Bonus : Les autres redirections
 
-- `2>` : STDERR
-- `2>>` : STDERR (append)
-- `&>` : STDOUT et STDERR
-- `&>>` : STDOUT et STDERR (append)
+#### Redirection des erreurs
 
-"Append" signifie que le résultat est ajouté à la fin du fichier.
+- `2>` : Rediriger STDERR vers un fichier (écrase)
+- `2>>` : Rediriger STDERR vers un fichier (append)
+- `&>` : Rediriger STDOUT et STDERR vers un fichier (écrase)
+- `&>>` : Rediriger STDOUT et STDERR vers un fichier (append)
+
+> **Note** : "Append" signifie que le résultat est ajouté à la fin du fichier sans écraser le contenu existant.
+
+#### Exemples pratiques
+
+```bash
+# Séparer les sorties normales et les erreurs
+ls /home /nonexistent > output.txt 2> errors.txt
+
+# Rediriger tout dans le même fichier
+commande &> all_output.txt
+
+# Ignorer les erreurs (rediriger vers /dev/null)
+commande 2> /dev/null
+```
 
 ## Partie 3 : Commandes utiles pour parcourir de gros fichiers
 
+### Commandes de visualisation
+
 - `tail` : Affiche les dernières lignes d'un fichier
+  - `tail -n 20 fichier` : Affiche les 20 dernières lignes
+  - `tail -f fichier` : Suit le fichier en temps réel (utile pour les logs)
+
 - `head` : Affiche les premières lignes d'un fichier
-- `less` : Affiche le contenu d'un fichier page par page
-- `grep` : Permet de rechercher des mots dans un fichier
-- `find` : Permet de rechercher des fichiers
-- `sort` : Permet de trier les lignes d'un fichier
-- `uniq` : Permet de supprimer les doublons
-- `cut` : Permet de découper les lignes
-- `awk` : Permet de manipuler des colonnes
-- `wc` : Permet de compter les mots
-- `diff` : Permet de comparer des fichiers
+  - `head -n 10 fichier` : Affiche les 10 premières lignes
 
-Toutes ces commandes peuvent être utilisées avec des arguments. Utilisez `man` pour lire la documentation.
+- `less` : Affiche le contenu d'un fichier page par page (interactif)
+  - Navigation : flèches, espace, `q` pour quitter
+  - Recherche : `/motif` pour rechercher
 
-Ces commandes peuvent être combinées avec les redirections et les pipes.
+### Commandes de recherche
 
-A minima, il est recommandé de savoir utiliser les commandes `wc`, `grep` et/ou `find`, ainsi qu'`awk`.
+- `grep` : Recherche des motifs dans un fichier
+  - `grep "motif" fichier` : Recherche simple
+  - `grep -i "motif" fichier` : Insensible à la casse
+  - `grep -r "motif" dossier` : Recherche récursive
+
+- `find` : Recherche des fichiers par nom, type, taille, etc.
+  - `find /chemin -name "*.txt"` : Trouve tous les fichiers .txt
+
+### Commandes de manipulation
+
+- `sort` : Trie les lignes d'un fichier
+  - `sort fichier` : Tri alphabétique
+  - `sort -n fichier` : Tri numérique
+
+- `uniq` : Supprime les doublons (nécessite un tri préalable)
+  - `sort fichier | uniq` : Lignes uniques
+  - `sort fichier | uniq -c` : Compte les occurrences
+
+- `cut` : Découpe les lignes selon un délimiteur
+  - `cut -d':' -f1 fichier` : Première colonne avec `:` comme délimiteur
+
+- `awk` : Outil puissant de manipulation de colonnes
+  - `awk '{print $1}' fichier` : Affiche la première colonne
+  - `awk -F':' '{print $1}' fichier` : Avec délimiteur personnalisé
+
+- `wc` : Compte les lignes, mots et caractères
+  - `wc -l fichier` : Nombre de lignes
+  - `wc -w fichier` : Nombre de mots
+
+- `diff` : Compare deux fichiers
+  - `diff fichier1 fichier2` : Affiche les différences
+
+### Utilisation combinée
+
+Toutes ces commandes peuvent être utilisées avec des arguments. Utilisez `man` pour lire la documentation complète.
+
+Ces commandes sont particulièrement puissantes lorsqu'elles sont combinées avec les redirections et les pipes.
+
+> **À retenir** : Maîtrisez au minimum `wc`, `grep`, `find` et `awk`.

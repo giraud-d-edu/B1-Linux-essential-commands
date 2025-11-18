@@ -46,31 +46,38 @@ ssh-copy-id user@serveur
 cat ~/.ssh/id_rsa.pub | ssh user@serveur "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ```
 
-## Partie 2 : REVISION - Gestion des Droits
+## Partie 2 : RÉVISION - Gestion des Droits
 
 ### Les Utilisateurs et Groupes
-- Chaque fichier appartient à un utilisateur et un groupe
-- Les utilisateurs peuvent appartenir à plusieurs groupes
-- Le fichier `/etc/passwd` contient les infos utilisateurs
-- Le fichier `/etc/group` contient les infos groupes
+
+Sous Linux, la gestion des permissions repose sur les utilisateurs et les groupes :
+
+- **Chaque fichier appartient à un utilisateur et un groupe**
+- **Les utilisateurs peuvent appartenir à plusieurs groupes**
+- Le fichier `/etc/passwd` contient les informations utilisateurs
+- Le fichier `/etc/group` contient les informations groupes
 
 ### Commandes de Base
+
 ```bash
 # Voir à qui appartient un fichier
-ls -l file
+ls -l fichier
 
-# Changer le propriétaire
-chown user fichier
-chown utilisateur:group file
+# Voir les groupes auxquels appartient un utilisateur
+groups utilisateur
 
-# Créer un group
-addgroup new_group
+# Changer le propriétaire d'un fichier
+chown utilisateur fichier
+chown utilisateur:groupe fichier
+
+# Créer un groupe
+sudo addgroup nouveau_groupe
 
 # Ajouter un utilisateur à un groupe
-usermod -a -G new_group user
+sudo usermod -a -G nouveau_groupe utilisateur
 
-# Changer le groupe
-chgrp new_group file
+# Changer le groupe d'un fichier
+chgrp nouveau_groupe fichier
 ```
 
 ### Les Droits d'Accès
@@ -87,71 +94,91 @@ chmod u+x fichier  # Ajoute exécution pour user
 chmod g-w fichier  # Retire écriture pour groupe
 ```
 
-## Partie 3 : REVISION - Redirections
+## Partie 3 : RÉVISION - Redirections
 
 ### Types de Redirections
+
 ```bash
 # Sortie standard (stdout)
-commande > fichier    # Écrase
-commande >> fichier   # Ajoute
+commande > fichier     # Écrase le contenu
+commande >> fichier    # Ajoute à la fin
 
 # Entrée standard (stdin)
 commande < fichier
 
 # Erreur standard (stderr)
-commande 2> fichier
-commande 2>> fichier
+commande 2> fichier    # Redirige uniquement les erreurs
+commande 2>> fichier   # Ajoute les erreurs
 
-# Rediriger stdout et stderr
-commande &> fichier
+# Rediriger stdout et stderr ensemble
+commande &> fichier    # Tout dans le même fichier
 ```
 
 ### Les Pipes
+
+Les pipes permettent de chaîner les commandes :
+
 ```bash
 # Enchaîner des commandes
 commande1 | commande2
 
-# Exemple pratique
-ps aux | grep nginx
-history | grep mkdir | wc -l
+# Exemples pratiques
+ps aux | grep nginx                    # Filtrer les processus
+history | grep mkdir | wc -l           # Compter les utilisations de mkdir
+cat fichier | sort | uniq -c | sort -nr  # Trier et compter les doublons
 ```
 
-## Partie 4 : REVISION - Recherche dans les Fichiers
+## Partie 4 : RÉVISION - Recherche dans les Fichiers
 
-### Find
+### Find - Rechercher des fichiers
+
 ```bash
 # Recherche par nom
 find /chemin -name "pattern"
+find . -name "*.txt"              # Tous les .txt dans le répertoire courant
 
 # Recherche par type
-find /chemin -type f  # fichiers
-find /chemin -type d  # dossiers
+find /chemin -type f              # Fichiers uniquement
+find /chemin -type d              # Dossiers uniquement
 
-# Avec exécution
-find /chemin -name "*.txt" -exec rm {} \;
+# Recherche par taille
+find /chemin -size +10M           # Fichiers > 10 Mo
+
+# Avec exécution d'une commande
+find /chemin -name "*.txt" -exec cat {} \;
+find /chemin -type f -empty -delete  # Supprimer fichiers vides
 ```
 
-### Grep
+### Grep - Rechercher dans le contenu
+
 ```bash
 # Recherche simple
 grep "motif" fichier
 
 # Options utiles
-grep -i "motif"  # Insensible à la casse
-grep -r "motif"  # Récursif
-grep -v "motif"  # Inverse
-grep -n "motif"  # Avec numéros de ligne
+grep -i "motif" fichier           # Insensible à la casse
+grep -r "motif" dossier           # Recherche récursive
+grep -v "motif" fichier           # Inverse (lignes qui NE contiennent PAS le motif)
+grep -n "motif" fichier           # Avec numéros de ligne
+grep -c "motif" fichier           # Compter les occurrences
+
+# Avec expressions régulières
+grep -E "error|warning" fichier   # OU logique
 ```
 
-### AWK
+### AWK - Manipuler des colonnes
+
 ```bash
 # Format de base
 awk 'pattern { action }' fichier
 
 # Exemples
-awk '{ print $1 }'        # Première colonne
-awk -F: '{ print $1 }'    # Avec séparateur
-awk '$3 > 100 { print }' # Avec condition
+awk '{ print $1 }'                # Affiche la première colonne
+awk '{ print $1, $3 }'            # Colonnes 1 et 3
+awk -F: '{ print $1 }'            # Avec séparateur personnalisé (:)
+awk '$3 > 100 { print }'          # Avec condition
+awk 'NR > 1 { print }'            # Sauter la première ligne
+awk '{ sum += $1 } END { print sum }'  # Somme de la première colonne
 ```
 
 ## Partie 5 : Scripting Bash
@@ -159,23 +186,32 @@ awk '$3 > 100 { print }' # Avec condition
 [La documentation complète](https://doc.ubuntu-fr.org/tutoriel/script_shell)
 
 ### Variables
+
 ```bash
-# Définition
+# Définition (PAS d'espaces autour du =)
 nom="valeur"
 nombre=42
+chemin="/home/user"
 
 # Utilisation
 echo $nom
-echo ${nom}
+echo ${nom}          # Notation recommandée pour éviter l'ambiguïté
 
 # Variables spéciales
-$0  # Nom du script
-$1  # Premier argument
-$#  # Nombre d'arguments
-$@  # Tous les arguments
+$0      # Nom du script
+$1      # Premier argument
+$2      # Deuxième argument
+$#      # Nombre d'arguments
+$@      # Tous les arguments
+$?      # Code retour de la dernière commande (0 = succès)
+$$      # PID du script
+
+# Exemple
+echo "Script: $0, Premier arg: $1, Nombre d'args: $#"
 ```
 
 ### Conditions
+
 ```bash
 # Structure if
 if [ condition ]; then
@@ -186,25 +222,84 @@ else
     commandes
 fi
 
-# Tests courants
-[ -f fichier ]  # Existe et est un fichier
-[ -d dossier ]  # Existe et est un dossier
-[ $a -eq $b ]   # Égalité numérique
-[ "$a" = "$b" ] # Égalité chaînes
+# Tests sur fichiers
+[ -f fichier ]      # Existe et est un fichier
+[ -d dossier ]      # Existe et est un dossier
+[ -e chemin ]       # Existe (fichier ou dossier)
+[ -r fichier ]      # Lisible
+[ -w fichier ]      # Modifiable
+[ -x fichier ]      # Exécutable
+
+# Tests numériques
+[ $a -eq $b ]       # Égal à (equal)
+[ $a -ne $b ]       # Différent de (not equal)
+[ $a -gt $b ]       # Plus grand que (greater than)
+[ $a -lt $b ]       # Plus petit que (less than)
+
+# Tests sur chaînes
+[ "$a" = "$b" ]     # Égalité de chaînes
+[ "$a" != "$b" ]    # Différence de chaînes
+[ -z "$a" ]         # Chaîne vide
+[ -n "$a" ]         # Chaîne non vide
+
+# Opérateurs logiques
+[ condition1 ] && [ condition2 ]  # ET
+[ condition1 ] || [ condition2 ]  # OU
 ```
 
 ### Boucles
+
 ```bash
-# Boucle for
+# Boucle for avec séquence
 for i in {1..5}; do
-    echo $i
+    echo "Itération $i"
+done
+
+# Boucle for sur des fichiers
+for fichier in *.txt; do
+    echo "Traitement de $fichier"
+done
+
+# Boucle for sur des valeurs
+for animal in chat chien oiseau; do
+    echo "Animal: $animal"
 done
 
 # Boucle while
-while [ condition ]; do
-    commandes
+compteur=0
+while [ $compteur -lt 5 ]; do
+    echo "Compteur: $compteur"
+    compteur=$((compteur + 1))
 done
 
+# Lecture ligne par ligne d'un fichier
+while read ligne; do
+    echo "Ligne: $ligne"
+done < fichier.txt
+
 # Lecture utilisateur
-read -p "Question : " reponse
+read -p "Entrez votre nom : " nom
+echo "Bonjour $nom !"
+```
+
+### Fonctions
+
+```bash
+# Définir une fonction
+ma_fonction() {
+    echo "Arguments: $@"
+    return 0
+}
+
+# Appeler une fonction
+ma_fonction arg1 arg2
+
+# Fonction avec valeur de retour
+additionner() {
+    result=$(($1 + $2))
+    echo $result
+}
+
+somme=$(additionner 5 3)
+echo "5 + 3 = $somme"
 ```
