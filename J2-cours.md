@@ -1,7 +1,5 @@
 # J2
 
-Le vendredi 8 novembre de 8h30 à 16h30
-
 ## Sujets à aborder (fiche pédagogique)
 
 - Commandes liées aux concepts de base

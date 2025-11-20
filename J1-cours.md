@@ -65,7 +65,7 @@
 
 - [ ]  `man ls` - Lire le manuel de ls
 - [ ]  `ls -la` - Lister tous les fichiers avec détails
-- [ ]  `sudo apt install tree` - Installer l'utilitaire tree
+- [ ]  `sudo apt install tree` - Installer l'utilitaire tree (en cas de pb `sudo apt update`)
 - [ ]  `man tree` - Lire le manuel de tree
 - [ ]  `tree --help` - Aide rapide
 - [ ]  `tree -L 1 /` - Afficher l'arborescence de la racine (niveau 1)
@@ -133,8 +133,6 @@
 
 
 ## Partie Bonus
-
----
 
 ### Pour aller plus loin
 

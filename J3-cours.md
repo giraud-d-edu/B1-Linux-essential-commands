@@ -1,13 +1,12 @@
 # J3
 
-Le jeudi 14 novembre de 8h30 à 16h30
-
 ## Sujets à aborder (fiche pédagogique) pour l'ensemble du module
 
 - Historique / position sur le marché
 - Concepts de base : file/user/data/processus/droits
 - Commandes liées aux concepts de base
 - Redirection des entrées / sorties
+
 - Editeurs interactifs VI, VIM, NANO
 - Présentation des streams editors wc, tr, sort, grep, cut, uniq
 - Programmation du shell sh : variables, structures de contrôle if et while

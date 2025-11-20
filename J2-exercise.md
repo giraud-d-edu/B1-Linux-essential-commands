@@ -161,7 +161,7 @@ Le fichier source est : `ressources/ssh-log`
 sudo du -a /home/ | sort -n | tail -10`
 ```
 
-# Partie 4 : Projets en binôme (adapté pour 6 étudiants)
+# Partie 4 : Projets en binôme
 
 **Organisation** : Formez 3 binômes
 
@@ -194,16 +194,6 @@ Créez un script avancé qui utilise les redirections, les pipes et les commande
 ### Projet 4 : Votre idée !
 * Soyez créatifs !
 * Utilisez ce que vous avez appris
-
-## Critères d'évaluation
-
-* **Fonctionnalité** (5 pts) : Le script fait ce qu'il doit faire
-* **Utilisation des outils** (5 pts) : Bon usage des pipes, redirections, grep, awk, etc.
-* **Robustesse** (3 pts) : Gestion des erreurs, chemins absolus
-* **Créativité** (3 pts) : Originalité de l'approche
-* **Clarté du code** (4 pts) : Commentaires, lisibilité
-
-**Total : 20 points**
 
 ## Présentation
 
