@@ -62,8 +62,8 @@ Dans chaque dossier, ajoutez deux fichiers : `speed` et `desc`
 
 ## §) Bonus (pour les plus rapides)
 
-* Si vous avez terminé les tâches 1, 2 et 3, vous pouvez aider les autres
-* Comment transformer `my-list-of-cmd` pour utiliser une seule commande et compléter la tâche 1 ? (indice : commande qui commence par "s")
+* Si vous avez terminé la section vous pouvez aider les autres
+* Comment transformer `my-list-of-cmd` pour utiliser une seule commande et compléter la tâche A ? (indice : commande qui commence par "s")
 
 ---
 
@@ -97,7 +97,7 @@ Comprendre comment fonctionnent les permissions en notation octale.
 * [Documentation avancée sur les scripts shell](https://doc.ubuntu-fr.org/tutoriel/script_shell)
 
 
-## C) Projet en binôme (adapté pour 6 étudiants)
+## C) Projet en binôme
 
 **Organisation** : Formez 3 binômes
 
@@ -119,3 +119,9 @@ Comprendre comment fonctionnent les permissions en notation octale.
 **Temps suggéré** : 1h30 - 2h
 
 **Présentation** : Chaque binôme présente son script (5 min max)
+
+## D) Défis pour les plus avancés
+
+1. Créer un alias pour `ls -la` appelé `ll`
+2. Utiliser `history | grep cd` pour voir toutes les fois où vous avez utilisé `cd`
+3. Créer un lien symbolique avec `ln -s`

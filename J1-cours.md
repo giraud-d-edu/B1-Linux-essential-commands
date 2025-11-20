@@ -131,11 +131,6 @@
 > - 5 (4+1) = r-x pour le groupe
 > - 5 (4+1) = r-x pour les autres
 
-### Ressources complémentaires
-
-- [Simulateur de permissions Linux](http://iamjmm.ovh/NSI/permissions/site/index.html)
-
-
 
 ## Partie Bonus
 
@@ -148,16 +143,6 @@
 - [ ]  `alias` - Créer des raccourcis de commandes
 - [ ]  `grep` - Rechercher du texte dans des fichiers
 - [ ]  `find` - Rechercher des fichiers
-
-### Défis pour les plus avancés
-
-1. Créer un alias pour `ls -la` appelé `ll`
-2. Utiliser `history | grep cd` pour voir toutes les fois où vous avez utilisé `cd`
-3. Créer un lien symbolique avec `ln -s`
-
-
-
-## Partie Ultra Bonus : Architecture avancée
 
 ---
 
