@@ -13,27 +13,40 @@
 
 ## Partie 0 : Tab
 
-La touche Tabulation est mon amie !
+La touche Tabulation est mon amie ! (une fois : complète ; deux fois : propose les possibilités)
+
+Autres raccourcis qui font gagner du temps :
+
+| Raccourci | Effet |
+|---|---|
+| `CTRL + R` | Rechercher dans l'historique (retapez `CTRL + R` pour remonter) |
+| `CTRL + C` | Interrompre la commande en cours |
+| `CTRL + L` | Nettoyer l'écran (comme `clear`) |
+| `CTRL + A` / `CTRL + E` | Aller au début / à la fin de la ligne |
+| `CTRL + D` | Fin d'entrée (EOF), ou quitter le terminal / la session SSH |
 
 ## Partie 1 : SSH et Clés SSH
 
 ### Qu'est-ce que SSH ?
-SSH (Secure Shell) est un protocole qui permet de se connecter de manière sécurisée à un serveur distant. La connexion est cryptée, ce qui signifie que toutes les données échangées sont protégées.
+SSH (Secure Shell) est un protocole qui permet de se connecter de manière sécurisée à un serveur distant. La connexion est chiffrée, ce qui signifie que toutes les données échangées sont protégées.
 
 ### Les clés SSH
 - Une paire de clés SSH comprend :
     - Une clé privée (à garder secrète)
     - Une clé publique (à partager)
-- Principe : La clé publique encode, la clé privée décode
-- Avantage : Plus sécurisé qu'un mot de passe
+- Principe : on dépose la clé publique sur le serveur. À la connexion, votre clé privée **signe** un défi envoyé par le serveur, et le serveur **vérifie** cette signature avec la clé publique. La clé privée ne quitte jamais votre machine.
+- Avantage : Plus sécurisé qu'un mot de passe (rien à deviner, rien qui transite sur le réseau)
 
 ### Générer une paire de clés
 ```bash
-# Génération basique
-ssh-keygen -t rsa -b 4096
+# Génération recommandée (algorithme moderne, clés courtes)
+ssh-keygen -t ed25519 -C "votre_email@exemple.com"
 
-# Avec un commentaire (recommandé)
+# Alternative si ed25519 n'est pas supporté (vieux serveurs)
 ssh-keygen -t rsa -b 4096 -C "votre_email@exemple.com"
+
+# Afficher sa clé publique
+cat ~/.ssh/id_ed25519.pub
 ```
 
 ### Utiliser les clés
@@ -42,7 +55,7 @@ ssh-keygen -t rsa -b 4096 -C "votre_email@exemple.com"
 ssh-copy-id user@serveur
 
 # ou manuellement
-cat ~/.ssh/id_rsa.pub | ssh user@serveur "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+cat ~/.ssh/id_ed25519.pub | ssh user@serveur "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ```
 
 ## Partie 2 : RÉVISION - Gestion des Droits
@@ -74,6 +87,8 @@ sudo addgroup nouveau_groupe
 
 # Ajouter un utilisateur à un groupe
 sudo usermod -a -G nouveau_groupe utilisateur
+# ⚠️ Le nouveau groupe n'est pris en compte qu'à la prochaine connexion
+#    (se déconnecter / reconnecter, ou `newgrp nouveau_groupe`). Vérifier avec `id`.
 
 # Changer le groupe d'un fichier
 chgrp nouveau_groupe fichier
@@ -91,6 +106,26 @@ chgrp nouveau_groupe fichier
 chmod 755 fichier  # rwxr-xr-x
 chmod u+x fichier  # Ajoute exécution pour user
 chmod g-w fichier  # Retire écriture pour groupe
+```
+
+> **Rappel : les droits sur un dossier**
+>
+> - `r` : lister le contenu
+> - `w` : créer / supprimer des fichiers dedans
+> - `x` : traverser le dossier (y entrer, accéder à ce qu'il contient)
+>
+> Pour atteindre `/home/alice/partage`, il faut le droit `x` sur `/home`, sur `/home/alice` **et** sur `partage`.
+
+### 🚀 Pour aller plus loin : le dossier partagé parfait
+
+Problème : dans un dossier de groupe, chaque nouveau fichier appartient au groupe principal de celui qui le crée, pas au groupe du dossier.
+
+Solution : le bit **setgid** sur le dossier.
+
+```bash
+sudo chmod 2770 /srv/projet   # le "2" = setgid
+ls -ld /srv/projet            # drwxrws--- : le "s" remplace le "x" du groupe
+touch /srv/projet/test && ls -l /srv/projet/test   # le fichier hérite du groupe du dossier
 ```
 
 ## Partie 3 : RÉVISION - Redirections
@@ -209,6 +244,26 @@ $$      # PID du script
 echo "Script: $0, Premier arg: $1, Nombre d'args: $#"
 ```
 
+> **Bonne pratique** : mettez toujours vos variables entre guillemets (`"$nom"`).
+> Sans guillemets, une valeur contenant un espace (`mon fichier.txt`) est découpée en plusieurs mots.
+
+### Récupérer le résultat d'une commande et calculer
+
+```bash
+# $(commande) : remplacé par le résultat (STDOUT) de la commande
+aujourdhui=$(date +%Y-%m-%d)
+nb_fichiers=$(ls | wc -l)
+echo "Le $aujourdhui, il y a $nb_fichiers fichiers ici"
+
+# $(( calcul )) : calcul sur des nombres entiers
+a=5
+b=3
+echo $((a + b))      # 8
+echo $((a * b))      # 15
+echo $((a / b))      # 1 (division entière)
+echo $((a % b))      # 2 (reste de la division)
+```
+
 ### Conditions
 
 ```bash
@@ -302,3 +357,101 @@ additionner() {
 somme=$(additionner 5 3)
 echo "5 + 3 = $somme"
 ```
+
+### 🚀 Pour aller plus loin
+
+```bash
+# case : alternative lisible à une suite de if/elif
+case "$choix" in
+    1) echo "Option 1" ;;
+    2|3) echo "Option 2 ou 3" ;;
+    q) exit 0 ;;
+    *) echo "Choix invalide" ;;
+esac
+
+# Codes de sortie : 0 = succès, autre = erreur
+if [ ! -f "$1" ]; then
+    echo "Fichier introuvable" >&2   # message d'erreur sur STDERR
+    exit 1
+fi
+
+# [[ ]] : version bash plus puissante que [ ]
+[[ "$reponse" =~ ^[0-9]+$ ]] && echo "C'est un nombre"   # regex
+[[ -f "$a" && -r "$a" ]]                                  # && à l'intérieur
+
+# Mode strict : arrêter le script à la première erreur
+set -euo pipefail
+```
+
+**ShellCheck** : un outil qui relit vos scripts et signale les erreurs classiques (guillemets oubliés, variables non définies…).
+
+```bash
+sudo apt install shellcheck
+shellcheck mon_script.sh
+```
+
+## Partie 6 : Les processus
+
+Chaque programme lancé est un **processus**, identifié par un numéro unique : le **PID**.
+
+### Observer
+
+```bash
+ps aux                  # Tous les processus du système
+ps aux | grep sshd      # Filtrer les processus sshd
+ps -u $USER             # Uniquement mes processus
+top                     # Vue en temps réel (q pour quitter)
+htop                    # Version plus lisible de top (sudo apt install htop)
+```
+
+### Arrêter
+
+```bash
+kill <PID>              # Demande poliment au processus de s'arrêter (signal TERM)
+kill -9 <PID>           # Force l'arrêt immédiat (signal KILL)
+pkill <nom>             # Arrête les processus par leur nom
+pkill -u $USER          # ⚠️ Arrête TOUS mes processus (y compris ma session SSH !)
+```
+
+### Premier plan / arrière-plan
+
+```bash
+sleep 100 &             # Lance en arrière-plan (le terminal reste disponible)
+jobs                    # Liste les tâches lancées depuis ce terminal
+fg %1                   # Ramène la tâche 1 au premier plan
+# CTRL + C : arrête le processus au premier plan
+# CTRL + Z : met en pause le processus au premier plan
+bg %1                   # Relance en arrière-plan une tâche mise en pause
+```
+
+### Les limites du système
+
+```bash
+ulimit -a               # Affiche toutes les limites de ma session
+ulimit -u               # Nombre maximum de processus que je peux lancer
+```
+
+> Question pour le défi de 16h : comment un administrateur peut-il empêcher un utilisateur de lancer des milliers de processus ?
+
+## Partie 7 : Survivre dans vim
+
+`vi` / `vim` est installé sur presque tous les serveurs, parfois sans `nano`. Certaines commandes (`git commit`, `crontab -e`, `visudo`) peuvent aussi l'ouvrir automatiquement.
+
+vim a des **modes** : on ne tape pas du texte directement à l'ouverture.
+
+| Touche | Effet |
+|---|---|
+| `i` | Passer en mode **insertion** (on peut taper du texte) |
+| `Esc` | Revenir en mode **normal** |
+| `:w` | Enregistrer |
+| `:q` | Quitter |
+| `:wq` | Enregistrer et quitter |
+| `:q!` | Quitter **sans** enregistrer |
+| `/motif` | Rechercher (`n` pour l'occurrence suivante) |
+| `dd` | Supprimer (couper) la ligne |
+| `p` | Coller |
+| `u` | Annuler |
+
+> **Coincé dans vim ?** `Esc` puis `:q!` puis `ENTRÉE`.
+
+🚀 Pour aller plus loin : lancez `vimtutor`, un tutoriel interactif d'environ 30 minutes.

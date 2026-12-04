@@ -21,6 +21,11 @@
 
 > Vous, qu'est-ce que vous pouvez faire pour avoir accès à un terminal ?
 >
+> - Linux installé nativement (ou en dual boot)
+> - Windows : WSL (Windows Subsystem for Linux), Git Bash, ou une machine virtuelle (VirtualBox, VMware)
+> - macOS : l'application Terminal (shell Unix, très proche de Linux)
+> - Une connexion SSH vers un serveur distant (on le verra en J3)
+
 - [ ]  **EXERCICE** : Tapez `echo Bonjour` dans votre terminal
 
 
@@ -47,6 +52,14 @@
 - [ ]  `cd /` - Aller à la racine
 - [ ]  `cd ~` - Aller dans son répertoire personnel
 
+> **Chemin absolu vs chemin relatif**
+>
+> - **Absolu** : commence par `/` (ou `~`), il fonctionne quel que soit l'endroit où l'on se trouve.
+>   Exemple : `cd /home/<user>/CESI`
+> - **Relatif** : part du répertoire courant (`pwd`), son résultat dépend donc de l'endroit où l'on est.
+>   Exemple : `cd ../CESI` ou `cd CESI`
+> - `.` désigne le dossier courant, `..` le dossier parent
+
 ---
 
 ### Principe fondamental
@@ -70,6 +83,14 @@
 - [ ]  `tree --help` - Aide rapide
 - [ ]  `tree -L 1 /` - Afficher l'arborescence de la racine (niveau 1)
 
+### 🚀 Pour aller plus loin
+
+- `cd -` : revenir au dossier précédent
+- `pushd <dossier>` / `popd` : empiler et dépiler des dossiers pour y revenir plus tard
+- Les jokers (globbing) : `ls *.txt`, `ls fichier?.md`, `ls {car,bike}`
+- `ls -lhS` : trier par taille, avec des tailles lisibles (K, M, G)
+- `ls -lt` : trier par date de modification (`-r` pour inverser l'ordre)
+
 
 
 ## Partie 3 : Création/Suppression
@@ -84,6 +105,18 @@
 - [ ]  `mkdir -p dossier1/dossier2/dossier3` - Créer une hiérarchie complète
 - [ ]  `touch myFile` - Créer un fichier vide
 - [ ]  `man mkdir` et `man touch` - Lire les manuels
+
+### Écrire et afficher le contenu d'un fichier
+
+- [ ]  `echo "texte"` - Afficher un texte dans le terminal
+- [ ]  `cat <fichier>` - Afficher le contenu d'un fichier
+- [ ]  `nano <fichier>` - Éditer un fichier dans le terminal
+
+### Copier et déplacer
+
+- [ ]  `cp <source> <destination>` - Copier un fichier
+- [ ]  `cp -r <dossier> <destination>` - Copier un dossier et son contenu
+- [ ]  `mv <source> <destination>` - Déplacer **ou renommer** un fichier/dossier
 
 ### Supprimer des fichiers et dossiers
 
@@ -131,6 +164,32 @@
 > - 5 (4+1) = r-x pour le groupe
 > - 5 (4+1) = r-x pour les autres
 
+### La notation symbolique
+
+En plus des chiffres, `chmod` accepte des lettres :
+
+- `u` (user), `g` (group), `o` (others), `a` (all)
+- `+` ajouter, `-` retirer, `=` définir exactement
+
+```bash
+chmod u+x script.sh   # Ajoute l'exécution pour le propriétaire
+chmod +x script.sh    # Ajoute l'exécution pour tout le monde
+```
+
+### Qui suis-je ?
+
+- [ ]  `whoami` - Afficher son nom d'utilisateur
+- [ ]  `id` - Afficher son utilisateur, son groupe principal et tous ses groupes
+
+### 🚀 Pour aller plus loin
+
+- **Les droits sur un dossier** n'ont pas le même sens que sur un fichier :
+  - `r` : lister le contenu (`ls`)
+  - `w` : créer, renommer ou supprimer des fichiers **dans** le dossier
+  - `x` : traverser le dossier (`cd`, accéder à un fichier à l'intérieur)
+- `umask` : affiche le masque appliqué aux droits des nouveaux fichiers (essayez `umask`, puis `touch nouveau && ls -l nouveau`)
+- Les droits spéciaux : regardez `ls -l /usr/bin/passwd`. Que signifie le `s` à la place du `x` ? (indice : `man chmod`, cherchez « setuid »)
+
 
 ## Partie Bonus
 
@@ -177,7 +236,8 @@
   - Dossier historique pour monter les périphériques
 
 - **`/opt`** - Logiciels optionnels
-  - Pour les logiciels que vous compilez (`/opt/bin` & `/opt/lib`)
+  - Pour les logiciels tiers livrés « en bloc » (ex : Google Chrome, outils d'éditeurs), souvent sous la forme `/opt/<logiciel>/`
+  - Les logiciels que vous compilez vous-même vont plutôt dans `/usr/local` (`/usr/local/bin` & `/usr/local/lib`)
 
 - **`/proc`** - Informations système virtuelles
   - Informations sur le CPU, le kernel, les processus, etc.

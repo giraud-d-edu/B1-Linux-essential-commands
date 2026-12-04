@@ -47,7 +47,7 @@ Ensuite, affichez le contenu de ce fichier dans le terminal.
 
 ## D) Créer plusieurs dossiers avec des fichiers
 
-Créez les dossiers : `car`, `bike`, `train`
+Dans `/home/<user>/CESI/2025-cmd-linux/exercices/J1/`, créez les dossiers : `car`, `bike`, `train`
 
 Dans chaque dossier, ajoutez deux fichiers : `speed` et `desc`
 
@@ -82,6 +82,13 @@ Dans chaque dossier, ajoutez deux fichiers : `speed` et `desc`
 ### Objectif
 Comprendre comment fonctionnent les permissions en notation octale.
 
+### 🚀 Pour aller plus loin
+
+1. **Prédire avant de vérifier** : quelle est la valeur octale de `-rw-r-----` ? Et de `-rwx--x--x` ? Vérifiez avec `chmod` puis `ls -l`.
+2. Retirez le droit de lecture sur `test.txt` (`chmod u-r test.txt`), puis essayez `cat test.txt`. Que se passe-t-il ?
+3. Créez un dossier `coffre`, mettez un fichier dedans, puis retirez le droit `x` sur le dossier (`chmod u-x coffre`). Essayez `cd coffre`, `ls coffre` et `cat coffre/<fichier>`. Qu'en déduisez-vous sur le rôle du `x` pour un dossier ?
+4. Remettez les droits en place pour pouvoir supprimer vos fichiers de test.
+
 
 ## B) Scripts basiques
 
@@ -96,10 +103,16 @@ Comprendre comment fonctionnent les permissions en notation octale.
 ### Ressources
 * [Documentation avancée sur les scripts shell](https://doc.ubuntu-fr.org/tutoriel/script_shell)
 
+### 🚀 Pour aller plus loin
+
+1. Lancez votre script **deux fois de suite**. Affiche-t-il des erreurs la deuxième fois ? Rendez-le relançable sans erreur (indice : `mkdir -p`).
+2. Faites en sorte que le script accepte en argument le dossier où créer l'arborescence : `./setup.sh /tmp/test` (indice : `$1` contient le premier argument).
+3. Ajoutez des `echo` pour afficher ce que fait le script à chaque étape.
+
 
 ## C) Projet en binôme
 
-**Organisation** : Formez 3 binômes
+**Organisation** : Formez des binômes
 
 **Objectif** : Créer le meilleur script pour gagner des points bonus
 

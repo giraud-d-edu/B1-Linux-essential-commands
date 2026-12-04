@@ -55,6 +55,8 @@ Je peux rediriger un fichier vers STDIN en utilisant `<`,
 ou via certaines commandes qui acceptent la saisie de STDIN dans le terminal.
 
 > Par exemple, `wc < my_file` produira (presque) le même résultat que `wc my_file`.
+>
+> Pourquoi « presque » ? Avec `<`, c'est le shell qui ouvre le fichier et `wc` reçoit seulement un flux de données : il ne connaît pas le nom du fichier, donc il ne l'affiche pas.
 
 ### Les pipes : `|`
 
@@ -72,7 +74,9 @@ Les pipes permettent de rediriger STDOUT d'une commande vers STDIN d'une autre c
 
 Les pipes peuvent être enchaînés.
 
-> Que fait la commande suivante : `history | grep cd | wc -w` ?
+> Que fait la commande suivante : `history | grep cd | wc -l` ?
+>
+> Et si on remplace `wc -l` par `wc -w`, que compte-t-on ?
 
 ### Bonus : Les autres redirections
 
@@ -129,7 +133,7 @@ commande 2> /dev/null
   - `sort fichier` : Tri alphabétique
   - `sort -n fichier` : Tri numérique
 
-- `uniq` : Supprime les doublons (nécessite un tri préalable)
+- `uniq` : Supprime les doublons **consécutifs** (d'où la nécessité de trier avant avec `sort`)
   - `sort fichier | uniq` : Lignes uniques
   - `sort fichier | uniq -c` : Compte les occurrences
 
@@ -154,3 +158,17 @@ Toutes ces commandes peuvent être utilisées avec des arguments. Utilisez `man`
 Ces commandes sont particulièrement puissantes lorsqu'elles sont combinées avec les redirections et les pipes.
 
 > **À retenir** : Maîtrisez au minimum `wc`, `grep`, `find` et `awk`.
+
+### 🚀 Pour aller plus loin
+
+- `grep -o "motif"` : n'affiche que la partie qui correspond, pas toute la ligne
+- `grep -E "a|b"` : expressions régulières étendues (OU, `+`, `{n}`…)
+- `grep -w cd` : ne cherche que le **mot entier**. Pourquoi `history | grep cd` trouve-t-il aussi les lignes contenant `abcd` ?
+- `sort -k 2` : trier selon la 2e colonne ; `sort -nr` : tri numérique inversé
+- `tee fichier` : afficher le résultat **et** l'écrire dans un fichier en même temps
+  - `ls | tee liste.txt | wc -l`
+- `tr` : remplacer ou supprimer des caractères
+  - `echo "bonjour" | tr 'a-z' 'A-Z'` : passe en majuscules
+  - `tr -d '\r' < fichier_windows > fichier_linux` : supprime les retours chariot Windows
+- `xargs` : transformer une liste reçue sur STDIN en arguments d'une commande
+  - `find . -name "*.tmp" | xargs rm` : supprimer tous les `.tmp` trouvés

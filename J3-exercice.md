@@ -1,4 +1,14 @@
-# Exercices Linux Avancé
+# Exercices J3 - Linux avancé
+
+## 0. Échauffement (10 min, sans aide !)
+
+Un mois s'est écoulé depuis la J2 : que vous reste-t-il ? Essayez **sans** regarder le cours, puis vérifiez.
+
+1. Créez en **une seule commande** l'arborescence `~/CESI/J3/echauffement/a/b/c`
+2. Créez le fichier `~/CESI/J3/echauffement/notes.txt` contenant `Bonjour J3` (sans éditeur)
+3. Rendez ce fichier lisible et modifiable par vous uniquement, puis vérifiez ses droits
+4. Ajoutez la liste des fichiers de `/etc` à la fin de `notes.txt`
+5. Combien de lignes contient maintenant `notes.txt` ?
 
 ## 1. SSH et Connexion au Serveur
 
@@ -7,7 +17,15 @@
 2. Affichez votre clé publique
 3. Envoyez la clé publique au formateur
 4. Connectez-vous au serveur avec : `ssh <votre-prénom>@68.183.221.218` (exemple `ssh damien@68.183.221.218`)
-5. Faire un `git clone https://github.com/giraud-d/edu-cmd-linux` dans votre répertoire
+5. Faire un `git clone https://github.com/giraud-d-edu/B1-Linux-essential-commands.git` dans votre répertoire
+
+### Exercice 1.2 : Éditer sur le serveur avec vim
+
+1. Ouvrez un nouveau fichier : `vim ~/presentation.txt`
+2. Passez en mode insertion, écrivez votre prénom et une phrase sur vous
+3. Enregistrez et quittez
+4. Vérifiez le contenu avec `cat`
+5. Rouvrez le fichier, supprimez la 2e ligne avec `dd`, puis quittez **sans** enregistrer. Vérifiez que le fichier n'a pas changé.
 
 ## 2. Gestion des Droits
 
@@ -20,27 +38,34 @@
    sudo addgroup nom_binome
    ```
 
-2. Ajoutez-vous mutuellement au groupe
+2. Ajoutez **les deux membres** du binôme au groupe (le créateur du groupe n'en fait pas partie automatiquement)
    ```bash
+   sudo usermod -a -G nom_binome $USER
    sudo usermod -a -G nom_binome votre_partenaire
    ```
 
-3. Créez un dossier partagé `projet_shared`
+3. **Déconnectez-vous et reconnectez-vous** (tous les deux), puis vérifiez avec `id` que le groupe apparaît
+   > Les groupes d'un utilisateur sont lus à la connexion : sans reconnexion, le nouveau groupe n'est pas pris en compte.
+
+4. Créez un dossier partagé dans `/srv`
    ```bash
-   mkdir ~/projet_shared
+   sudo mkdir /srv/nom_binome
+   ```
+   > Pourquoi pas dans `~` ? Votre répertoire personnel est souvent en `750` (ou `700`) : votre partenaire n'a pas le droit `x` pour le **traverser**, il ne pourra donc pas atteindre le dossier partagé, même s'il est en `770`. Vérifiez avec `ls -ld ~`.
+
+5. Donnez les droits au groupe sur ce dossier
+   ```bash
+   sudo chgrp nom_binome /srv/nom_binome
+   sudo chmod 770 /srv/nom_binome
    ```
 
-4. Donnez les droits au groupe sur ce dossier
-   ```bash
-   chgrp nom_binome ~/projet_shared
-   chmod 770 ~/projet_shared
-   ```
+6. Vérifiez que votre partenaire peut écrire dans ce dossier
 
-5. Vérifiez que votre partenaire peut écrire dans ce dossier
+🚀 **Pour aller plus loin** : créez chacun un fichier dans le dossier, puis regardez `ls -l`. À quel groupe appartiennent les fichiers ? Corrigez ça avec le bit setgid (`chmod 2770`, voir le cours, Partie 2).
 
 ### Exercice 2.2 : Permissions
 
-1. Créez trois fichiers : `secret.txt`, `groupe.txt`, `public.txt`
+1. Créez trois fichiers : `secret.txt`, `groupe.txt`, `public.txt` dans `/srv/nom_binome`, puis attribuez `groupe.txt` au groupe du binôme (`chgrp nom_binome groupe.txt`)
 
 2. Configurez les droits pour que :
    - `secret.txt` soit lisible uniquement par vous (permissions : 600)
@@ -48,6 +73,7 @@
    - `public.txt` soit lisible par tous mais modifiable que par vous (permissions : 644)
 
 3. Vérifiez avec `ls -l` que les permissions sont correctes
+4. Demandez à votre partenaire d'essayer de lire puis de modifier chacun des trois fichiers : le résultat est-il celui attendu ?
 
 ## 3. Redirections
 
@@ -121,6 +147,12 @@ while [ "$trouve" = false ]; do
 done
 ```
 
+**🚀 Pour aller plus loin** :
+1. Tapez `abc` comme proposition : que se passe-t-il ? Validez la saisie avant de comparer (indice : `[[ "$reponse" =~ ^[0-9]+$ ]]`)
+2. Limitez le nombre d'essais (ex : 7) et affichez « Perdu ! Le nombre était ... »
+3. Proposez des niveaux de difficulté (1-10, 1-100, 1-1000) avec un `case`
+4. Sauvegardez le meilleur score dans un fichier `~/.meilleur_score` et affichez-le au démarrage
+
 ### Projet B : Surveillance de Répertoire
 
 **Objectif** : Créez un script de monitoring de fichiers
@@ -183,6 +215,11 @@ while true; do
 done
 ```
 
+**🚀 Pour aller plus loin** :
+1. Affichez **quels** fichiers ont été ajoutés ou supprimés (indice : `comm -13` et `comm -23` sur deux listes triées, voir `man comm`)
+2. Rendez l'intervalle de surveillance configurable avec un 2e argument (`$2`, 5 secondes par défaut)
+3. Passez votre script dans `shellcheck` et corrigez les avertissements
+
 ### Projet C : Créez votre propre projet !
 
 **Si vous avez terminé les deux premiers projets**, créez votre propre script créatif.
@@ -205,6 +242,8 @@ done
 ⚠️ **NE PAS COMMENCER AVANT 16H**
 ⚠️ **NE PAS toucher aux données des autres utilisateurs**
 ⚠️ **C'est un exercice contrôlé, pas une vraie attaque**
+
+> Avant 16h, relisez la **Partie 6 du cours (processus)** : vous devez savoir retrouver et arrêter vos propres processus (`ps -u $USER`, `kill`, `pkill`).
 
 ### Idées de tests de charge (à 16h)
 - Créer des processus qui consomment beaucoup de CPU

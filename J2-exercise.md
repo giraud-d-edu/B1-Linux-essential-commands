@@ -44,10 +44,10 @@ Rendez votre script robuste !
 Clonez le dépôt git suivant et explorez les scripts de la J1 :
 
 ```bash
-git clone https://github.com/giraud-d/edu-cmd-linux.git
+git clone https://github.com/giraud-d-edu/B1-Linux-essential-commands.git
 ```
 
-Analysez les différentes approches utilisées par d'autres étudiants.
+Analysez les différentes approches utilisées par d'autres étudiants (dossiers `2024-J1-mini-projects/` et `2025-J1-mini-projects/`).
 
 # Partie 2 : Les redirections
 
@@ -83,6 +83,8 @@ Analysez les différentes approches utilisées par d'autres étudiants.
   - Créez un rapport système automatique
   - Filtrez et triez des données de manière élégante
 
+> Exemple d'une étudiante de 2025 pour les 5 commandes les plus utilisées : voir `2025_J2/marion_5cmdHistory.sh`
+
 ## Bonus 2 : Personnaliser son terminal avec .bashrc
 
 [Documentation sur le fichier .bashrc](https://ultahost.com/knowledge-base/bashrc-file-in-linux/)
@@ -98,6 +100,8 @@ Analysez les différentes approches utilisées par d'autres étudiants.
 
 Le fichier source est : `ressources/ssh-log`
 
+> Commencez par observer le fichier (`head`, `less`) : de quel jour datent les entrées ? Quelles colonnes repérez-vous ?
+
 ## Niveau 1
 
 1. Compter le nombre total de lignes
@@ -106,7 +110,7 @@ Le fichier source est : `ressources/ssh-log`
 
 
 2. Rechercher une date spécifique
-    - Objectif : Utiliser `grep` pour trouver toutes les entrées correspondant à une date spécifique, par exemple "2004-03-12".
+    - Objectif : Utiliser `grep` pour trouver toutes les entrées correspondant à un moment précis, par exemple toutes celles de 7h du matin (`"Dec 10 07:"`).
     - Commande :
 
 
@@ -118,7 +122,7 @@ Le fichier source est : `ressources/ssh-log`
 ## Niveau 2
 
 1. Compter les occurrences d'une adresse IP
-    - Objectif : Rechercher une adresse IP spécifique (par exemple "192.168.0.1") et utiliser `wc` pour compter le nombre d'occurrences.
+    - Objectif : Rechercher une adresse IP spécifique (par exemple "183.62.140.253") et utiliser `wc` pour compter le nombre d'occurrences.
     - Commande :
 
 
@@ -134,13 +138,15 @@ Le fichier source est : `ressources/ssh-log`
 
 ## Niveau 3
 
-1. Comptabiliser les tentatives de connexion par jour
-    - Objectif : Utiliser `awk` pour extraire la date, puis `sort` et `uniq -c` pour compter les occurrences de chaque date.
+1. Comptabiliser les lignes de log par heure
+    - Objectif : Utiliser `awk` pour extraire l'heure (uniquement les 2 premiers caractères de la colonne de l'heure), puis `sort` et `uniq -c` pour compter les occurrences de chaque heure.
+    - Indice : `substr(texte, début, longueur)` existe dans `awk`.
     - Commande :
 
 
 2. Lister les adresses IP distinctes avec leurs occurrences
-    - Objectif : Utiliser `grep` pour extraire les adresses IP, puis `uniq -c` pour lister chaque adresse avec le nombre d'occurrences.
+    - Objectif : Utiliser `grep` pour extraire les adresses IP, puis `sort` et `uniq -c` pour lister chaque adresse avec le nombre d'occurrences.
+    - Indice : `grep -o` n'affiche que la partie qui correspond au motif.
     - Commande :
 
 
@@ -151,19 +157,27 @@ Le fichier source est : `ressources/ssh-log`
 
 4. Comparer les heures de connexion réussie et échouée
     - Objectif : Filtrer les lignes avec "Accepted password" et "Failed password", extraire l'heure, puis trier pour comparaison.
+    - Question : combien de connexions réussies trouvez-vous ? Et combien d'échecs ? Qu'en concluez-vous sur ce serveur ?
     - Commandes :
+
+## 🚀 Niveau 4 (pour aller plus loin)
+
+1. Le top 5 des adresses IP qui apparaissent le plus dans le log
+2. Le top 5 des noms d'utilisateurs **invalides** essayés par les attaquants (lignes `Invalid user ...`)
+3. Le nombre de « Failed password » par tranche de 10 minutes (ex : `07:20`, `07:30`…). Repérez les pics d'attaque.
+4. Les adresses IP qui ont plus de 50 « Failed password » (ce sont celles qu'un admin bloquerait)
 
 ## Bonus
 
 [Comment trouver les fichiers volumineux sous Linux](https://www.malekal.com/comment-trouver-fichiers-volumineux-linux/) :
 
 ```bash
-sudo du -a /home/ | sort -n | tail -10`
+sudo du -a /home/ | sort -n | tail -10
 ```
 
 # Partie 4 : Projets en binôme
 
-**Organisation** : Formez 3 binômes
+**Organisation** : Formez des binômes
 
 **Durée suggérée** : 2h
 

@@ -1,6 +1,6 @@
 # Script from J1
 
-Scripts create by CESI students at the end of there first day (with some helps from google and chatGPT)
+Scripts created by CESI students at the end of their first day (with some help from google and chatGPT)
 
 * Group 1 : Nathan, Mélissa, Thibaut, Tiphaine
 * Group 2 : Anwar, Kévin, Raphael, Vincent
@@ -19,9 +19,9 @@ damien@SAMSUNG-BOOK-3-PRO:~/CESI/2024-cmd-de-base/edu-cmd-linux/J1-mini-projects
 /home/damien/CESI/2024-cmd-de-base/edu-cmd-linux/J1-mini-projects/jeu_aventure_Kevin_Vincent_Anwar_Raphael.bash: 7: Syntax error: Bad for loop variable
 ```
 
-[Solution founded online](https://stackoverflow.com/questions/14219092/bash-script-bin-bashm-bad-interpreter-no-such-file-or-directory)
+[Solution found online](https://stackoverflow.com/questions/14219092/bash-script-bin-bashm-bad-interpreter-no-such-file-or-directory)
 
-This a classic error cause by incompatibilities between windows and linux formatting
+This is a classic error caused by incompatibilities between windows and linux formatting
 
 Fix : `sed -i -e 's/\r$//' filename`
 
