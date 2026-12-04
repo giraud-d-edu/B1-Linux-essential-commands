@@ -1,5 +1,11 @@
 #!/bin/bash
 
+LOGDIR="./logs"
+LOGFILE="$LOGDIR/script.log"
+
+mkdir -p "$LOGDIR"
+echo "$(date '+%Y-%m-%d %H:%M:%S') Début du script"
+
 if ! command -v git &> /dev/null
 then
     echo "Git n'est pas installé. Installation en cours..."
@@ -22,4 +28,4 @@ fi
 cd ASCIIStarWars || { echo "Erreur: dossier non trouvé"; exit 1; }
 
 echo "Lancement de Star Wars ASCII..."
-python3 __init__.py
+python3 __init__.py >> ../$LOGFILE 2>&1
