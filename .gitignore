@@ -1,0 +1,10 @@
+# IDE
+.idea/
+.vscode/
+
+# Logs générés par les scripts étudiants
+logs/
+*.log
+
+# Dépôts externes clonés par les scripts (ex: StarWars.bash)
+ASCIIStarWars/
